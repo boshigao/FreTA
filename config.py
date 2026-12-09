@@ -1,0 +1,118 @@
+from yacs.config import CfgNode as CN
+
+
+_C = CN()
+_C.SEED = 0
+_C.DEVICE = "cuda"
+
+_C.DATA_LOADER = CN()
+_C.DATA_LOADER.NUM_WORKERS = 0
+_C.DATA_LOADER.PIN_MEMORY = True
+
+_C.DATA = CN()
+_C.DATA.BASE_DIR = ""
+_C.DATA.NAME = "ETTh1"
+_C.DATA.N_VAR = 7
+_C.DATA.SEQ_LEN = 96
+_C.DATA.LABEL_LEN = 48
+_C.DATA.PRED_LEN = 96
+_C.DATA.FEATURES = "M"
+_C.DATA.TIMEENC = 0
+_C.DATA.FREQ = "h"
+_C.DATA.SCALE = "standard"
+_C.DATA.TRAIN_RATIO = 0.6
+_C.DATA.TEST_RATIO = 0.2
+_C.DATA.DATE_IDX = 0
+_C.DATA.TARGET_START_IDX = 0
+
+_C.TRAIN = CN()
+_C.TRAIN.BATCH_SIZE = 256
+_C.TRAIN.SHUFFLE = True
+_C.TRAIN.DROP_LAST = True
+_C.TRAIN.CHECKPOINT_DIR = ""
+_C.TRAIN.EVAL_PERIOD = 5
+_C.TRAIN.PRINT_FREQ = 100
+
+_C.VAL = CN()
+_C.VAL.BATCH_SIZE = 256
+_C.VAL.SHUFFLE = False
+_C.VAL.DROP_LAST = False
+
+_C.TEST = CN()
+_C.TEST.BATCH_SIZE = 256
+_C.TEST.SHUFFLE = False
+_C.TEST.DROP_LAST = False
+
+_C.SOLVER = CN()
+_C.SOLVER.START_EPOCH = 0
+_C.SOLVER.MAX_EPOCH = 30
+_C.SOLVER.OPTIMIZING_METHOD = "adam"
+_C.SOLVER.BASE_LR = 0.0001
+_C.SOLVER.WEIGHT_DECAY = 0.0001
+_C.SOLVER.MOMENTUM = 0.9
+_C.SOLVER.NESTEROV = True
+_C.SOLVER.DAMPENING = 0.0
+_C.SOLVER.LR_POLICY = "cosine"
+_C.SOLVER.COSINE_END_LR = 0.0
+_C.SOLVER.COSINE_AFTER_WARMUP = False
+_C.SOLVER.WARMUP_EPOCHS = 0
+_C.SOLVER.WARMUP_START_LR = 0.001
+
+_C.TTA = CN()
+_C.TTA.RANK = 16
+_C.TTA.SOLVER = CN()
+_C.TTA.SOLVER.OPTIMIZING_METHOD = "adam"
+_C.TTA.SOLVER.BASE_LR = 0.001
+_C.TTA.SOLVER.WEIGHT_DECAY = 0.0
+_C.TTA.SOLVER.MOMENTUM = 0.9
+_C.TTA.SOLVER.NESTEROV = True
+_C.TTA.SOLVER.DAMPENING = 0.0
+_C.TTA.SPECTRAL = CN()
+_C.TTA.SPECTRAL.CUTOFF_FREQ = 10
+_C.TTA.SPECTRAL.PAAS = True
+_C.TTA.SPECTRAL.PERIOD_N = 1
+_C.TTA.SPECTRAL.BATCH_SIZE = 64
+_C.TTA.SPECTRAL.STEPS = 1
+_C.TTA.SPECTRAL.ADJUST_PRED = True
+_C.TTA.SPECTRAL.REPLAY_LOSS_WEIGHT = 1.0
+_C.TTA.SPECTRAL.USE_FIXED_PERIOD = False
+_C.TTA.SPECTRAL.FIXED_PERIOD_LEN = 48
+_C.TTA.SPECTRAL.POLY_ORDER = 3
+
+_C.MODEL = CN()
+_C.MODEL.NAME = "DLinear"
+_C.MODEL.task_name = "long_term_forecast"
+_C.MODEL.seq_len = 96
+_C.MODEL.label_len = 48
+_C.MODEL.pred_len = 96
+_C.MODEL.e_layers = 4
+_C.MODEL.d_layers = 1
+_C.MODEL.factor = 3
+_C.MODEL.enc_in = 7
+_C.MODEL.dec_in = 7
+_C.MODEL.c_out = 7
+_C.MODEL.d_model = 512
+_C.MODEL.d_ff = 512
+_C.MODEL.moving_avg = 25
+_C.MODEL.output_attention = False
+_C.MODEL.dropout = 0.1
+_C.MODEL.n_heads = 8
+_C.MODEL.activation = "gelu"
+_C.MODEL.channel_independence = True
+_C.MODEL.embed = "timeF"
+_C.MODEL.freq = "h"
+_C.MODEL.ignore_stamp = False
+_C.MODEL.instance_norm = True
+_C.MODEL.individual = False
+_C.MODEL.alpha = 0.000001
+_C.MODEL.num_class = 2
+
+_C.RESULT_DIR = ""
+
+
+def get_cfg_defaults():
+    return _C.clone()
+
+
+def get_norm_method(cfg):
+    return "NST"
